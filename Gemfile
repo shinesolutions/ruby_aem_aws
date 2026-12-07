@@ -12,7 +12,7 @@ gem 'aws-sdk-s3', '1.233.2'
 gem 'retries', '0.0.5'
 gem 'tuples', '0.1.0'
 gem 'rspec', '3.13.2', require: false
-gem 'rspec-mocks', '3.13.8', require: false, group: :test
+gem 'rspec-mocks', '3.13.9', require: false, group: :test
 gem 'rubocop', '1.90.0', require: false
 gem 'simplecov', '0.21.2', require: false, group: :test
 gem 'yaml-lint', '0.1.2', require: false
