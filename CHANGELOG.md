@@ -5,11 +5,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
 ### Added
 - Add CodeQL code scanning workflow and README badge
+
+### Fixed
+- Fix CI for Dependabot pull requests, which get no Actions secrets: check out with the workflow's read-only GITHUB_TOKEN instead of a secret token
+
 ### Changed
-- Upgrade aem-platform-buildenv to 6.5.0, which has RTK 4.4.0
+- Upgrade AEM Platform BuildEnv to 6.7.0
+
+## [4.0.3] - 2026-11-18
+
+### Changed
+- Stop `make clean` deleting Gemfile.lock, so `make deps` installs the committed gem versions, including Dependabot's lock file fixes
+- Speed up CI: skip CI for release tags, same-repo pull requests and version bump commits, cancel superseded branch runs, and add job timeouts
+- Make the GitHub Actions workflows' GITHUB_TOKEN read-only
+- Upgrade aem-platform-buildenv to 6.6.0, which has RTK 4.4.0
 - Upgrade release-action to 2.2.0
+
+### Removed
+- Remove the `ChaosMonkey` component and `FullSetStack#chaos_monkey`, because AEM OpenCloud no longer has Chaos Monkey. This is a breaking change for code that still calls `chaos_monkey` #AOC-I231
 
 ## [4.0.2] - 2026-10-12
 
@@ -162,7 +178,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#30]: https://github.com/shinesolutions/ruby_aem_aws/issues/30
 [#33]: https://github.com/shinesolutions/ruby_aem_aws/issues/33
 
-[Unreleased]: https://github.com/shinesolutions/ruby_aem_aws/compare/4.0.2...HEAD
+[Unreleased]: https://github.com/shinesolutions/ruby_aem_aws/compare/4.0.3...HEAD
+[4.0.3]: https://github.com/shinesolutions/ruby_aem_aws/compare/4.0.2...4.0.3
 [4.0.2]: https://github.com/shinesolutions/ruby_aem_aws/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/shinesolutions/ruby_aem_aws/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/shinesolutions/ruby_aem_aws/compare/3.0.0...4.0.0
