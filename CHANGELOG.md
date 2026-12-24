@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Add a dependency-review check on pull requests (dependency-review-workflow.yaml), which fails when a PR adds a dependency version with a known vulnerability
 - Add CodeQL code scanning workflow and README badge
 
 ### Fixed
